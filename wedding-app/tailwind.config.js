@@ -1,0 +1,105 @@
+/** @type {import('tailwindcss').Config} */
+module.exports = {
+  content: [
+    './src/pages/**/*.{js,ts,jsx,tsx,mdx}',
+    './src/components/**/*.{js,ts,jsx,tsx,mdx}',
+    './src/app/**/*.{js,ts,jsx,tsx,mdx}',
+  ],
+  theme: {
+    extend: {
+      colors: {
+        maroon: {
+          50: '#fdf2f2',
+          100: '#fde8e8',
+          200: '#fbd5d5',
+          300: '#f8b4b4',
+          400: '#f17878',
+          500: '#8B0000',
+          600: '#7a0000',
+          700: '#6b0000',
+          800: '#5c0000',
+          900: '#4d0000',
+        },
+        gold: {
+          50: '#fffbeb',
+          100: '#fef3c7',
+          200: '#fde68a',
+          300: '#fcd34d',
+          400: '#fbbf24',
+          500: '#D4AF37',
+          600: '#b8932a',
+          700: '#9a7a1f',
+          800: '#7c6118',
+          900: '#5e4810',
+        },
+        saffron: {
+          50: '#fff7ed',
+          100: '#ffedd5',
+          200: '#fed7aa',
+          300: '#fdba74',
+          400: '#fb923c',
+          500: '#FF6B35',
+          600: '#ea580c',
+          700: '#c2410c',
+          800: '#9a3412',
+          900: '#7c2d12',
+        },
+        royal: {
+          50: '#eff6ff',
+          100: '#dbeafe',
+          200: '#bfdbfe',
+          300: '#93c5fd',
+          400: '#60a5fa',
+          500: '#1a237e',
+          600: '#1565c0',
+          700: '#1251a3',
+          800: '#0f3d87',
+          900: '#0c2966',
+        },
+        cream: '#FFF8F0',
+        ivory: '#FFFFF0',
+      },
+      fontFamily: {
+        hindi: ['"Noto Serif Devanagari"', 'serif'],
+        display: ['"Playfair Display"', 'Georgia', 'serif'],
+        serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+        body: ['"EB Garamond"', 'Georgia', 'serif'],
+      },
+      backgroundImage: {
+        'mandala': "url('/mandala.svg')",
+        'rajasthani': "linear-gradient(135deg, #8B0000 0%, #4a0000 50%, #D4AF37 100%)",
+      },
+      animation: {
+        'float': 'float 6s ease-in-out infinite',
+        'shimmer': 'shimmer 2s linear infinite',
+        'fadeIn': 'fadeIn 1s ease-in-out',
+        'slideUp': 'slideUp 0.8s ease-out',
+        'glow': 'glow 2s ease-in-out infinite alternate',
+        'spin-slow': 'spin 20s linear infinite',
+      },
+      keyframes: {
+        float: {
+          '0%, 100%': { transform: 'translateY(0px)' },
+          '50%': { transform: 'translateY(-20px)' },
+        },
+        shimmer: {
+          '0%': { backgroundPosition: '-200% 0' },
+          '100%': { backgroundPosition: '200% 0' },
+        },
+        fadeIn: {
+          '0%': { opacity: '0' },
+          '100%': { opacity: '1' },
+        },
+        slideUp: {
+          '0%': { transform: 'translateY(40px)', opacity: '0' },
+          '100%': { transform: 'translateY(0)', opacity: '1' },
+        },
+        glow: {
+          '0%': { boxShadow: '0 0 5px #D4AF37, 0 0 10px #D4AF37' },
+          '100%': { boxShadow: '0 0 20px #D4AF37, 0 0 40px #D4AF37, 0 0 60px #D4AF37' },
+        },
+      },
+    },
+  },
+  plugins: [],
+}

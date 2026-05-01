@@ -1,0 +1,300 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400;1,500;1,600;1,700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Noto+Serif+Devanagari:wght@400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --maroon: #8B0000;
+  --maroon-dark: #4a0000;
+  --gold: #D4AF37;
+  --gold-light: #F0D060;
+  --gold-dark: #9a7a1f;
+  --saffron: #FF6B35;
+  --ivory: #FFF8F0;
+  --cream: #FDF5E6;
+  --royal-blue: #1a237e;
+  --emerald: #004d40;
+  --deep-red: #B71C1C;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--ivory);
+  color: #2c1810;
+  font-family: 'EB Garamond', Georgia, serif;
+  overflow-x: hidden;
+}
+
+/* Royal decorative elements */
+.gold-divider {
+  width: 100%;
+  height: 2px;
+  background: linear-gradient(to right, transparent, var(--gold), transparent);
+  position: relative;
+}
+
+.gold-divider::before {
+  content: '❋';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  color: var(--gold);
+  font-size: 1.2rem;
+  background: var(--ivory);
+  padding: 0 10px;
+}
+
+/* Mandala pattern overlay */
+.mandala-bg {
+  background-image: 
+    radial-gradient(circle at 20% 20%, rgba(212, 175, 55, 0.08) 0%, transparent 50%),
+    radial-gradient(circle at 80% 80%, rgba(139, 0, 0, 0.08) 0%, transparent 50%),
+    radial-gradient(circle at 50% 50%, rgba(212, 175, 55, 0.05) 0%, transparent 70%);
+}
+
+/* Jharokha frame */
+.jharokha-frame {
+  position: relative;
+  border: 3px solid var(--gold);
+  padding: 20px;
+}
+
+.jharokha-frame::before,
+.jharokha-frame::after {
+  content: '';
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  border-color: var(--gold);
+  border-style: solid;
+}
+
+.jharokha-frame::before {
+  top: -3px;
+  left: -3px;
+  border-width: 3px 0 0 3px;
+}
+
+.jharokha-frame::after {
+  bottom: -3px;
+  right: -3px;
+  border-width: 0 3px 3px 0;
+}
+
+/* Gold shimmer text */
+.gold-text {
+  background: linear-gradient(90deg, var(--gold-dark), var(--gold), var(--gold-light), var(--gold), var(--gold-dark));
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: shimmer 4s linear infinite;
+}
+
+@keyframes shimmer {
+  0% { background-position: 0% center; }
+  100% { background-position: 200% center; }
+}
+
+/* Royal border pattern */
+.royal-border {
+  border: 2px solid var(--gold);
+  box-shadow: 
+    0 0 0 4px rgba(212, 175, 55, 0.15),
+    inset 0 0 0 4px rgba(212, 175, 55, 0.1);
+}
+
+/* Lotus petal decoration */
+.lotus-decoration {
+  position: relative;
+}
+
+.lotus-decoration::before {
+  content: '🪷';
+  position: absolute;
+  top: -12px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 1.5rem;
+}
+
+/* Maroon gradient background */
+.maroon-gradient {
+  background: linear-gradient(135deg, #4a0000 0%, #8B0000 50%, #6b0000 100%);
+}
+
+/* Gold card effect */
+.gold-card {
+  background: linear-gradient(145deg, #fff8f0, #fdf5e6);
+  border: 1px solid rgba(212, 175, 55, 0.3);
+  box-shadow: 
+    0 4px 20px rgba(139, 0, 0, 0.08),
+    0 0 0 1px rgba(212, 175, 55, 0.1),
+    inset 0 1px 0 rgba(255, 255, 255, 0.6);
+  transition: all 0.3s ease;
+}
+
+.gold-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 
+    0 8px 30px rgba(139, 0, 0, 0.15),
+    0 0 0 1px rgba(212, 175, 55, 0.3),
+    inset 0 1px 0 rgba(255, 255, 255, 0.8);
+}
+
+/* Peacock feather accent */
+.peacock-accent::before {
+  content: '🦚';
+  margin-right: 8px;
+}
+
+/* Diya glow */
+.diya-glow {
+  text-shadow: 0 0 10px #ff6b35, 0 0 20px #ff6b35, 0 0 40px #ffd700;
+}
+
+/* Section transitions */
+.section-enter {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: all 0.8s ease;
+}
+
+.section-enter.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Countdown timer styling */
+.countdown-box {
+  background: rgba(0, 0, 0, 0.3);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(212, 175, 55, 0.4);
+  border-radius: 8px;
+  padding: 12px 20px;
+  text-align: center;
+}
+
+/* Event card styling */
+.event-card {
+  background: linear-gradient(145deg, #fff8f0, #fdf5e6);
+  border-left: 4px solid var(--gold);
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.event-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 80px;
+  height: 80px;
+  background: radial-gradient(circle, rgba(212, 175, 55, 0.15), transparent);
+  border-radius: 50%;
+}
+
+/* RSVP form styling */
+.rsvp-input {
+  background: rgba(255, 255, 255, 0.9);
+  border: 1px solid rgba(212, 175, 55, 0.4);
+  border-radius: 6px;
+  padding: 10px 14px;
+  width: 100%;
+  font-family: 'EB Garamond', serif;
+  font-size: 1rem;
+  color: #2c1810;
+  transition: all 0.3s ease;
+}
+
+.rsvp-input:focus {
+  outline: none;
+  border-color: var(--gold);
+  box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.15);
+}
+
+/* Admin panel */
+.admin-sidebar {
+  background: linear-gradient(180deg, #1a0a0a 0%, #2d1515 100%);
+  border-right: 1px solid rgba(212, 175, 55, 0.2);
+}
+
+/* Floating petals animation */
+@keyframes petal-fall {
+  0% { transform: translateY(-100px) rotate(0deg); opacity: 1; }
+  100% { transform: translateY(100vh) rotate(360deg); opacity: 0; }
+}
+
+.petal {
+  position: fixed;
+  pointer-events: none;
+  z-index: 0;
+  animation: petal-fall linear infinite;
+}
+
+/* Responsive nav */
+@media (max-width: 768px) {
+  .countdown-box {
+    padding: 8px 12px;
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--cream);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--gold);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--maroon);
+}
+
+/* Print styles */
+@media print {
+  .no-print { display: none !important; }
+}
+
+/* Loading screen */
+.loading-screen {
+  position: fixed;
+  inset: 0;
+  background: linear-gradient(135deg, #4a0000, #8B0000, #4a0000);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+  transition: opacity 0.5s ease, visibility 0.5s ease;
+}
+
+.loading-screen.hidden {
+  opacity: 0;
+  visibility: hidden;
+}
+
+/* Rajasthani arch shape */
+.arch-shape {
+  border-radius: 50% 50% 0 0;
+  border-top: 3px solid var(--gold);
+  border-left: 3px solid var(--gold);
+  border-right: 3px solid var(--gold);
+}

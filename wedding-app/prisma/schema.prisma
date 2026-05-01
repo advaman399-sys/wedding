@@ -1,0 +1,122 @@
+// This is your Prisma schema file
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model WeddingDetails {
+  id                      Int      @id @default(1)
+  brideName               String   @default("[Bride Name]")
+  groomName               String   @default("[Groom Name]")
+  weddingDate             String   @default("[Wedding Date]")
+  mainWelcomeMessage      String   @default("With the blessings of Lord Ganesha and our beloved families, we invite you to celebrate the union of two souls, two families, and a lifetime of love.")
+  brideSideWelcomeMessage String   @default("Welcome to the bride's side of this royal celebration. Join us with love, laughter, and blessings as we celebrate our beloved daughter's wedding.")
+  groomSideWelcomeMessage String   @default("Welcome to the groom's side of this royal celebration. Join us with joy, pride, and blessings as we celebrate our beloved son's wedding.")
+  blessingText            String   @default("Shree Ganeshaya Namah. May Lord Ganesha remove all obstacles from our path and bless this divine union with eternal happiness.")
+  coupleStory             String   @default("Two hearts, one destiny. Their journey began with a chance meeting and blossomed into a love story written in the stars. With the grace of the divine and the blessings of their families, they now embark on the most beautiful journey of their lives - together.")
+  heroImage               String   @default("")
+  musicLink               String   @default("")
+  updatedAt               DateTime @updatedAt
+}
+
+model SideSettings {
+  id                Int      @id @default(1)
+  brideSideLabel    String   @default("Team Bride")
+  groomSideLabel    String   @default("Team Groom")
+  brideSideContent  String   @default("Our beloved daughter, adorned in the finest silks and jewels, awaits to begin her new journey.")
+  groomSideContent  String   @default("Our beloved son, standing tall with pride and joy, prepares to welcome his life partner.")
+  brideSideContact  String   @default("{\"name\":\"Bride's Family\",\"phone\":\"+91-XXXXXXXXXX\",\"whatsapp\":\"+91-XXXXXXXXXX\"}")
+  groomSideContact  String   @default("{\"name\":\"Groom's Family\",\"phone\":\"+91-XXXXXXXXXX\",\"whatsapp\":\"+91-XXXXXXXXXX\"}")
+  showBothFamilies  Boolean  @default(false)
+  galleryMode       String   @default("common")
+  updatedAt         DateTime @updatedAt
+}
+
+model FamilyDetails {
+  id                  Int      @id @default(1)
+  brideParents        String   @default("Shri [Father's Name] & Smt. [Mother's Name]")
+  groomParents        String   @default("Shri [Father's Name] & Smt. [Mother's Name]")
+  brideFamily         String   @default("With immense joy and pride, the family of the bride invites you to share in their happiness.")
+  groomFamily         String   @default("With great joy and blessings, the family of the groom welcomes you to this auspicious occasion.")
+  brideFamilyMessage  String   @default("Our daughter's happiness is our greatest blessing. We welcome you all with open hearts.")
+  groomFamilyMessage  String   @default("As our son begins this new chapter, we invite you to be part of this cherished celebration.")
+  updatedAt           DateTime @updatedAt
+}
+
+model Event {
+  id           Int      @id @default(autoincrement())
+  title        String
+  date         String
+  time         String
+  venueName    String
+  address      String
+  description  String
+  dressCode    String   @default("")
+  mapLink      String   @default("")
+  image        String   @default("")
+  displayOrder Int      @default(0)
+  isVisible    Boolean  @default(true)
+  visibleFor   String   @default("Both")
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+}
+
+model RSVP {
+  id                   Int      @id @default(autoincrement())
+  guestSide            String
+  guestName            String
+  phone                String
+  email                String   @default("")
+  numberOfGuests       Int      @default(1)
+  attendingEvents      String   @default("[]")
+  foodPreference       String   @default("Vegetarian")
+  accommodationRequired Boolean @default(false)
+  transportRequired    Boolean  @default(false)
+  message              String   @default("")
+  danceInterest        String   @default("No")
+  createdAt            DateTime @default(now())
+  dancePerformance     SangeetPerformance?
+}
+
+model SangeetPerformance {
+  id                  Int      @id @default(autoincrement())
+  rsvpId              Int      @unique
+  rsvp                RSVP     @relation(fields: [rsvpId], references: [id], onDelete: Cascade)
+  guestSide           String
+  guestName           String
+  phone               String
+  email               String   @default("")
+  danceInterestStatus String
+  performerName       String   @default("")
+  numberOfPerformers  Int      @default(1)
+  songPreference      String   @default("")
+  danceStyle          String   @default("")
+  contactNumber       String   @default("")
+  preferredDuration   String   @default("")
+  groupName           String   @default("")
+  notes               String   @default("")
+  createdAt           DateTime @default(now())
+}
+
+model GalleryImage {
+  id           Int      @id @default(autoincrement())
+  imageUrl     String
+  caption      String   @default("")
+  displayOrder Int      @default(0)
+  visibleFor   String   @default("Both")
+  createdAt    DateTime @default(now())
+}
+
+model GuestMessage {
+  id         Int      @id @default(autoincrement())
+  guestSide  String
+  guestName  String
+  message    String
+  isApproved Boolean  @default(false)
+  createdAt  DateTime @default(now())
+}
